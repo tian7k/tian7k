@@ -6,9 +6,8 @@
 ### About me
 
 - BSIT Cybersecurity student at **Mapúa Malayan Colleges Laguna**
-- I build **mobile apps with Flutter and Firebase**, with security designed in from the start
 - Technology Consulting Intern, Cybersecurity & Data Privacy, KPMG in the Philippines
-- I like turning a real household problem into an app people actually use
+- I built **mobile app with Flutter and Firebase**, with security designed in from the start as a capstone project, turning a real household problem into an app people actually use
 - Based in **Laguna, Philippines**
 
 ### What I'm building
