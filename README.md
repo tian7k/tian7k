@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner-dark.svg">
-  <img src="banner-light.svg" alt="John Christian Umadhay, Flutter and Firebase developer" width="100%">
+  <img src="banner-light.svg" alt="John Christian Umadhay, Cybersecurity & Data Privacy" width="100%">
 </picture>
 
 ### About me
