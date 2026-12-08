@@ -1,29 +1,31 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="banner-dark.svg">
-  <img src="banner-light.svg" alt="John Christian Umadhay, Cybersecurity and Data Privacy" width="100%">
-</picture>
+<img src="banner.svg" alt="John Christian Umadhay, Cybersecurity and Data Privacy, BSIT at Mapúa MCL" width="100%">
 
 ### About me
 
-- BSIT Cybersecurity student at **Mapúa Malayan Colleges Laguna**, graduating January 2027
-- Technology Consulting Intern, **Cybersecurity & Data Privacy**, KPMG in the Philippines
 - Working toward **identity and access management**, then cloud security
+- Technology Consulting Intern, **Cybersecurity & Data Privacy**, KPMG in the Philippines
+- BSIT Cybersecurity student at **Mapúa Malayan Colleges Laguna**, graduating January 2027
 - Captain of the CCIS men's volleyball team
 
 ### What I've built
 
+<img src="card-kinsync.svg" alt="KinSync: the cloud only ever sees ciphertext. 726 rules tests, 34 adults at home, rated 3.65 out of 4" width="100%">
+
 **KinSync** · capstone, project lead and full-stack developer
-A family coordination app for Filipino households. Documents and photos are encrypted on the phone before anything
-reaches the cloud, so Firebase stores only ciphertext.
-- **726** Firebase security-rules tests, a MobSF scan and an OWASP Mobile Top 10 review
+
+A family coordination app for Filipino households where **the cloud only ever sees ciphertext**: documents and photos are encrypted on the phone first.
+
+- **726** Firebase security-rules tests, plus a MobSF scan and an OWASP Mobile Top 10 review
 - Encryption from proven libraries: AES-256-GCM, X25519, Argon2id
-- **34** adults used it at home and rated it **3.65 out of 4**
+- **34 adults** used it at home and rated it **3.65 out of 4**
 
-**Reflex Cipher** · five classical cipher layers stacked into one, then measured: does stacking make the ciphertext
-look random? It does, and it still breaks.
+<img src="card-reflex.svg" alt="Reflex Cipher: it looks random, and it still breaks. 2026, Python" width="100%">
 
-**Smart Flood Monitor** · a flood-warning model for a bridge in Santa Rosa, Laguna: an Arduino water-level sensor,
-warning lights and a buzzer, and an Android app that shows the level.
+**Reflex Cipher** · five classical ciphers stacked into one, then measured. **The output looks random, and it still breaks.**
+
+<img src="card-flood.svg" alt="Smart Flood Monitor: early flood warning for a bridge in Laguna. 2025, Arduino, ESP8266, Kotlin" width="100%">
+
+**Smart Flood Monitor** · **an early-warning model for a bridge in Santa Rosa, Laguna.** An Arduino water-level sensor drives warning lights and a buzzer, and an Android app shows the level.
 
 ### Tools
 
@@ -37,8 +39,7 @@ warning lights and a buzzer, and an Android app that shows the level.
 
 ### Certifications
 
-Google Cloud Cybersecurity Certificate · Google Project Management Professional Certificate ·
-CCNA: Introduction to Networks · Google Cloud Computing Foundations
+Google Cloud Cybersecurity Certificate · Google Project Management Professional Certificate · CCNA: Introduction to Networks · Google Cloud Computing Foundations
 
 ### Contact
 

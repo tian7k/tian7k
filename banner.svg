@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="John Christian Umadhay, Cybersecurity and Data Privacy, BSIT at Mapúa MCL">
+  <style>
+    .bar { transform-box: fill-box; transform-origin: left center; }
+    .glow { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .bar { animation: draw .8s cubic-bezier(.2,.7,.2,1) .2s both; }
+      .glow { animation: breathe 7s ease-in-out infinite alternate; }
+    }
+    @keyframes draw { from { transform: scaleX(0); } }
+    @keyframes breathe { to { opacity: 1; } }
+  </style>
+  <defs>
+    <pattern id="d" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="5.5" r="1.1" fill="rgba(255,255,255,.08)"/></pattern>
+    <pattern id="g" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="5.5" r="1.1" fill="rgba(127,198,155,.22)"/></pattern>
+  </defs>
+  <rect width="1200" height="300" rx="16" fill="#111a15"/>
+  <rect width="1200" height="300" rx="16" fill="url(#d)"/>
+  <rect class="glow" width="1200" height="300" rx="16" fill="url(#g)"/>
+  <text x="64" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-weight="400" fill="#f5f6f2">John Christian Umadhay</text>
+  <text x="66" y="192" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="36" font-weight="400" fill="#b3bdb7">Cybersecurity &amp; Data Privacy  ·  BSIT, Mapúa MCL</text>
+  <rect class="bar" x="66" y="228" width="56" height="4" rx="2" fill="#7fc69b"/>
+</svg>
