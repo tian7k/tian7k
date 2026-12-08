@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="John Christian Umadhay, Cybersecurity and Data Privacy">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="John Christian Umadhay, Flutter and Firebase developer">
   <defs>
     <pattern id="d" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="5.5" cy="5.5" r="1.1" fill="rgba(23,32,27,.14)"/></pattern>
   </defs>
   <rect width="1200" height="300" rx="16" fill="#f5f6f2"/>
   <rect width="1200" height="300" rx="16" fill="url(#d)"/>
   <text x="64" y="132" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="#17201b">John Christian Umadhay</text>
-  <text x="66" y="184" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#4a564f">Cybersecurity &amp; Data Privacy  ·  BSIT, Mapúa MCL</text>
+  <text x="66" y="184" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#4a564f">Flutter &amp; Firebase Developer  ·  Security-minded</text>
   <rect x="66" y="220" width="56" height="4" rx="2" fill="#1e6a47"/>
 </svg>
