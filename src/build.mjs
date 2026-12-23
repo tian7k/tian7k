@@ -221,7 +221,7 @@ function hero(ctx) {
       lines.push([[`# ${p.label}`, 'tm']]);
       for (const value of p.values) lines.push([[value, 'tv']]);
     } else {
-      p.values.forEach((value, i) => lines.push([[(i ? '' : p.short).padEnd(10), 'tl'], [value, 'tv']]));
+      p.values.forEach((value, i) => lines.push([[(i ? '' : p.short).padEnd(9), 'tl'], [value, 'tv']]));  // the longest label and two spaces
     }
   }
   lines.push([['$ ', 'tp'], ['', 'cursor']]);
@@ -237,7 +237,8 @@ function hero(ctx) {
   // Left column (or top, when stacked): kicker, name, the two lines, a short green rule.
   const colW = V.stacked ? W - 2 * pad : W - 2 * pad - termW - 40;
   const subStyle = V.stacked ? S.lede : S.body;
-  const subLines = V.stacked ? F.person.lines.flatMap((l) => l.split(' · ')) : F.person.lines;
+  // A line that would wrap splits at its dot instead, so no line starts with one.
+  const subLines = F.person.lines.flatMap((l) => (V.stacked || T(l, subStyle).w > colW ? l.split(' · ') : [l]));
   const k = T(F.person.kicker, S.kicker, colW, 'balance');
   const names = F.person.name.map((n) => T(n, S.name));
   const subs = subLines.map((l) => T(l, subStyle, colW, 'balance'));
