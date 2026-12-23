@@ -179,7 +179,7 @@ function points(ctx, x, y, width, items, t0) {
   let out = '';
   let h = 0;
   items.forEach((p, i) => {
-    const b = T(p.text, S.body, width - size - 12, 'balance');
+    const b = T(p.text, S.body, width - size - 12, ctx.V.stacked ? 'pretty' : 'balance');
     const iy = y + h + (S.body.lh - size) / 2;
     out += anim('f', t0 + i * 0.12, icon(p.icon, x, iy, size, P.ac) + draw(ctx, b, x + size + 12, y + h, 'so'));
     h += b.h + 10;
