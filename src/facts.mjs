@@ -26,7 +26,7 @@ export const about = [
 // index.html project cards: "726 security-rules tests. Used at home by 34 adults, who rated it 3.65 out of 4";
 // "the keyword found in 240 of 240 tests". smart-flood.html: "so the bridge warns people even with the network down".
 export const proof = [
-  { label: 'KinSync', short: 'KinSync', values: ['726 security-rules tests', '34 adults, rated 3.65 of 4'] },
+  { label: 'KinSync', short: 'KinSync', values: ['726 security-rules tests', '34 adults rated it 3.65 of 4'] },
   { label: 'Reflex Cipher', short: 'Reflex', values: ['keyword found in 240 of 240'] },
   { label: 'Smart Flood', short: 'Flood', values: ['warns with the network down'] },
 ];
