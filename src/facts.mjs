@@ -101,8 +101,8 @@ export const access = {
 
 // index.html, Tech stack, in its order. The second item names the portfolio's icon (src/stack-icons.svg).
 export const stack = [
-  ['Security', [['Firebase Security Rules', 'firebase'], ['OWASP Mobile Top 10', 'lock'], ['MobSF', 'lock'], ['AES-256-GCM', 'lock'],
-    ['X25519', 'lock'], ['Argon2id', 'lock'], ['Kali Linux', 'kalilinux'], ['Cisco CLI', 'cisco'], ['Packet Tracer', 'cisco']]],
+  ['Security', [['Firebase Security Rules', 'firebase'], ['OWASP Mobile Top 10', 'shield'], ['MobSF', 'phone'], ['AES-256-GCM', 'lock'],
+    ['X25519', 'key'], ['Argon2id', 'hash'], ['Kali Linux', 'kalilinux'], ['Cisco CLI', 'cisco'], ['Packet Tracer', 'cisco']]],
   ['Languages', [['Python', 'python'], ['Java', 'openjdk'], ['Dart', 'dart'], ['C#', 'csharp'], ['C++', 'cplusplus'],
     ['JavaScript', 'javascript'], ['PHP', 'php'], ['PowerShell', 'prompt']]],
   ['Build', [['Flutter', 'flutter'], ['Android Studio', 'androidstudio'], ['ASP.NET', 'dotnet'], ['REST APIs', 'braces'], ['HTML', 'html5'], ['CSS', 'css']]],

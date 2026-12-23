@@ -96,6 +96,7 @@ const ICON = {
   exit: 'M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5 M10 8l-4 4 4 4 M6 12h10',
   lock: 'M6 11h12v10H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3',
   mail: 'M3 6h18v12H3z M3 7l9 6 9-6',
+  hash: 'M10 4L8 20 M16 4l-2 16 M4.5 9h15 M4 15h15',
   arrow: 'M12 4v16 M6 14l6 6 6-6',
 };
 const icon = (name, x, y, size, color, width = 2) =>
@@ -536,14 +537,15 @@ function stack(ctx) {
       const top = y + (chipH - tile) / 2;
       row += `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${chipH}" rx="${r1(chipH / 2)}" fill="${P.chip}" stroke="${P.chipLine}" stroke-width="2"/>`
         + `<rect x="${r1(x + 8)}" y="${r1(top)}" width="${tile}" height="${tile}" rx="${r1(tile / 2)}" fill="#ffffff"/>`
-        + `<use href="#i-${ico}" x="${r1(x + 8 + tile * 0.18)}" y="${r1(top + tile * 0.18)}" width="${r1(tile * 0.64)}" height="${r1(tile * 0.64)}"/>`
+        + `<use href="#i-${ico}" x="${r1(x + 8 + tile * 0.13)}" y="${r1(top + tile * 0.13)}" width="${r1(tile * 0.74)}" height="${r1(tile * 0.74)}"/>`
         + draw(ctx, b, x + 8 + tile + 10, y + (chipH - S.chip.lh) / 2, 'tx');
       x += w + 10;
     });
     out += anim('f', 0.15 + gi * 0.12, row);
     y += chipH + (gi < F.stack.length - 1 ? 22 : 0);
   });
-  for (const id of used) ctx.defs.push(`<symbol id="i-${id}" viewBox="0 0 24 24">${SYMBOLS[id]}</symbol>`);
+  const drawn = (id) => `<path d="${ICON[id]}" fill="none" stroke="#17201b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for (const id of used) ctx.defs.push(`<symbol id="i-${id}" viewBox="0 0 24 24">${SYMBOLS[id] ?? drawn(id)}</symbol>`);
   const H = Math.ceil(y + pad);
   const alt = `Tech stack. ${F.stack.map(([g, items]) => `${g}: ${items.map(([n]) => n).join(', ')}`).join('. ')}.`;
   return { H, body: out, alt };
