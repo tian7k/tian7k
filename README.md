@@ -23,24 +23,6 @@ I finish my BSIT in cybersecurity at Mapúa MCL in January 2027, and I'm a Techn
 <p align="center"><sub>Flutter · Firebase · Firestore security rules · AES-256-GCM · role-based access control · MobSF · OWASP Mobile Top 10</sub></p>
 
 <picture>
-  <source media="(max-width: 480px)" srcset="img/reflex-phone.svg">
-  <source media="(max-width: 1119px)" srcset="img/reflex-medium.svg">
-  <img src="img/reflex-wide.svg" alt="Reflex Cipher: Five classical layers stacked into one cipher, then measured: does stacking them make the ciphertext look random? It does, and it still breaks. The attack found the keyword 240 times out of 240, from the ciphertext alone. It left at most 6 keywords to try, the right one always among them. The worked example, layer by layer: Plaintext, HELLO; 1 Mirror, SVOOL; 2 Caesar +24, QTMMJ; 3 Transposition, TJQMM; 4 Symbols, +]&amp;%%; 5 Keyed CBC, DA C6 B4 D2 B6. Stamped: broken, 240 of 240." width="100%">
-</picture>
-
-<p align="center"><sub>Python · classical cryptography · cryptanalysis · benchmarking</sub></p>
-
-<picture>
-  <source media="(max-width: 480px)" srcset="img/flood-phone.svg">
-  <source media="(max-width: 1119px)" srcset="img/flood-medium.svg">
-  <img src="img/flood-wide.svg" alt="Smart Flood Monitor: A flood warning model for a bridge in Santa Rosa, Laguna. As the river rises, a sensor under the bridge turns on warning lights and a buzzer, and an Android app shows the level. The Arduino Uno runs FreeRTOS and reads the water sensor every 0.1 s. So the bridge warns people even with the network down. Wemos D1 R1 (ESP8266), PHP and MySQL, Kotlin with Jetpack Compose. A photo of the working model: a popsicle-stick bridge over a tub of water, beside its warning lights: LOW below 200, MED from 200, HIGH from 330." width="100%">
-</picture>
-
-<p align="center"><sub>Arduino Uno · FreeRTOS · Wemos D1 R1 (ESP8266) · PHP · MySQL · Kotlin · Jetpack Compose</sub></p>
-
-### Access control in KinSync
-
-<picture>
   <source media="(max-width: 480px)" srcset="img/access-phone.svg">
   <source media="(max-width: 1119px)" srcset="img/access-medium.svg">
   <img src="img/access-wide.svg" alt="Who can do what, in KinSync. KinSync's access control, identity and access management (IAM) at the size of a family: who each person is, what their role allows, and how access starts and ends. Two roles (server rules): A Head of the family gives tasks and verifies them. A member acknowledges and submits them. The rules refuse the wrong role or a skipped stage. Joining (server rules): Each member's phone makes its own key pair. A Head's phone then seals a copy of the family key for it, and the rules refuse that write from anyone else. Private folders (server rules): Only the members a folder names, and the Heads, may read it. The family shares one key, so the rules enforce this, not the encryption. A new phone (in the app): The app asks for the family's recovery code, or for a Head to approve the phone. The account password alone does not decrypt the vault. Leaving (server rules): When a Head removes a member, the rules end that member's access at the server. A document they already downloaded stays with them. The 726 security-rules tests cover the server's part." width="100%">
@@ -60,6 +42,22 @@ KinSync's access control, identity and access management (IAM) at the size of a 
 The 726 security-rules tests cover the server's part.
 
 </details>
+
+<picture>
+  <source media="(max-width: 480px)" srcset="img/reflex-phone.svg">
+  <source media="(max-width: 1119px)" srcset="img/reflex-medium.svg">
+  <img src="img/reflex-wide.svg" alt="Reflex Cipher: Five classical layers stacked into one cipher, then measured: does stacking them make the ciphertext look random? It does, and it still breaks. The attack found the keyword 240 times out of 240, from the ciphertext alone. It left at most 6 keywords to try, the right one always among them. The worked example, layer by layer: Plaintext, HELLO; 1 Mirror, SVOOL; 2 Caesar +24, QTMMJ; 3 Transposition, TJQMM; 4 Symbols, +]&amp;%%; 5 Keyed CBC, DA C6 B4 D2 B6. Stamped: broken, 240 of 240." width="100%">
+</picture>
+
+<p align="center"><sub>Python · classical cryptography · cryptanalysis · benchmarking</sub></p>
+
+<picture>
+  <source media="(max-width: 480px)" srcset="img/flood-phone.svg">
+  <source media="(max-width: 1119px)" srcset="img/flood-medium.svg">
+  <img src="img/flood-wide.svg" alt="Smart Flood Monitor: A flood warning model for a bridge in Santa Rosa, Laguna. As the river rises, a sensor under the bridge turns on warning lights and a buzzer, and an Android app shows the level. The Arduino Uno runs FreeRTOS and reads the water sensor every 0.1 s. So the bridge warns people even with the network down. Wemos D1 R1 (ESP8266), PHP and MySQL, Kotlin with Jetpack Compose. A photo of the working model: a popsicle-stick bridge over a tub of water, beside its warning lights: LOW below 200, MED from 200, HIGH from 330." width="100%">
+</picture>
+
+<p align="center"><sub>Arduino Uno · FreeRTOS · Wemos D1 R1 (ESP8266) · PHP · MySQL · Kotlin · Jetpack Compose</sub></p>
 
 ### Tech stack
 

@@ -602,16 +602,6 @@ ${picture('kinsync')}
 
 ${keywords(F.kinsync.keywords)}
 
-${picture('reflex')}
-
-${keywords(F.reflex.keywords)}
-
-${picture('flood')}
-
-${keywords(F.flood.keywords)}
-
-### Access control in KinSync
-
 ${picture('access')}
 
 <details>
@@ -624,6 +614,14 @@ ${F.access.rows.map((r) => `- **${r.title}** (${F.access.tags[r.by].toLowerCase(
 ${F.access.footer}
 
 </details>
+
+${picture('reflex')}
+
+${keywords(F.reflex.keywords)}
+
+${picture('flood')}
+
+${keywords(F.flood.keywords)}
 
 ### Tech stack
 
