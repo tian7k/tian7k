@@ -161,11 +161,12 @@ function photo(ctx, file, x, y, w, h, rx, id, align = 'xMidYMin') {
 // The kicker, title and lede that open every project card. Returns the SVG and the height used.
 function heading(ctx, x, y, width, kicker, title, lede, t0 = 0.1) {
   const { S } = ctx;
-  const k = T(glue(kicker), S.kicker, width, 'balance');
+  const ks = kickerLines(kicker, S.kicker, width);
   const ti = T(title, S.title, width, 'balance');
-  const le = lede ? T(lede, S.lede, width) : null;
-  let out = anim('f', t0, draw(ctx, k, x, y, 'ac'));
-  let h = k.h + 8;
+  // A non-breaking hyphen keeps "on-device" whole at the end of a line.
+  const le = lede ? T(lede.replace(/(\w)-(\w)/g, '$1\u2011$2'), S.lede, width) : null;
+  let out = anim('f', t0, ks.map((b, i) => draw(ctx, b, x, y + i * S.kicker.lh, 'ac')).join(''));
+  let h = ks.length * S.kicker.lh + 8;
   out += anim('u', t0 + 0.1, draw(ctx, ti, x, y + h, 'tx'));
   h += ti.h + 10;
   if (le) { out += anim('f', t0 + 0.25, draw(ctx, le, x, y + h, 'tx')); h += le.h; }
@@ -185,7 +186,26 @@ function points(ctx, x, y, width, items, t0) {
   });
   return { out, h: h - 10 };
 }
-const glue = (s) => s.replace(/ · /g, '\u00a0· ');
+// The kicker's items take the fewest lines, split as evenly as they go; a dot stands only between two items on the
+// same line, never at an end.
+function kickerLines(kicker, st, width) {
+  const adv = monoAdvance(st);
+  const len = (items) => items.join(' · ').length * adv;
+  let best = null;
+  const split = (rest, lines) => {
+    if (!rest.length) {
+      const worse = best && (lines.length > best.length || (lines.length === best.length && Math.max(...lines.map(len)) >= Math.max(...best.map(len))));
+      if (!worse) best = lines;
+      return;
+    }
+    for (let i = 1; i <= rest.length; i += 1) {
+      if (i > 1 && len(rest.slice(0, i)) > width) break;
+      split(rest.slice(i), [...lines, rest.slice(0, i)]);
+    }
+  };
+  split(kicker.split(' · '), []);
+  return best.map((items) => T(items.join(' · '), st));
+}
 const monoAdvance = (st) => T('0000000000', st).w / 10 || st.size * 0.612;
 
 // ---------- the header ----------
