@@ -38,7 +38,7 @@
  {
   "file": "kinsync-phone.svg",
   "W": 400,
-  "H": 996,
+  "H": 998,
   "low": 278,
   "sizes": [
    18,
@@ -51,7 +51,7 @@
  {
   "file": "kinsync-medium.svg",
   "W": 640,
-  "H": 1019,
+  "H": 1021,
   "low": 398,
   "sizes": [
    20,
@@ -78,7 +78,7 @@
  {
   "file": "reflex-phone.svg",
   "W": 400,
-  "H": 798,
+  "H": 800,
   "low": 278,
   "sizes": [
    18,
@@ -90,7 +90,7 @@
  {
   "file": "reflex-medium.svg",
   "W": 640,
-  "H": 836,
+  "H": 838,
   "low": 398,
   "sizes": [
    20,
@@ -106,16 +106,16 @@
   "low": 686,
   "sizes": [
    19,
-   18,
    44,
-   22
+   22,
+   18
   ],
   "overflow": []
  },
  {
   "file": "flood-phone.svg",
   "W": 400,
-  "H": 874,
+  "H": 876,
   "low": 278,
   "sizes": [
    18,
@@ -127,7 +127,7 @@
  {
   "file": "flood-medium.svg",
   "W": 640,
-  "H": 982,
+  "H": 984,
   "low": 398,
   "sizes": [
    20,

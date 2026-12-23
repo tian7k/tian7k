@@ -280,17 +280,16 @@ function kinsync(ctx) {
   const colW = V.stacked ? W - 2 * pad : 472;
   const phoneW = V.stacked ? Math.min(Math.floor((W - 2 * pad - 16) / 2), 200) : 176;
   const phoneH = Math.round(phoneW * 737 / 360);
-  let out = '';
-  // The two screens: on the right, or across the top when stacked.
+  // The title comes first; the two screens sit on the right, or under the title when stacked.
+  const head = heading(ctx, pad, pad, colW, k.kicker, k.title, k.lede);
+  let out = head.out;
+  const vTop = V.stacked ? pad + head.h + 24 : pad;
   const px = V.stacked ? (W - (2 * phoneW + 16)) / 2 : W - pad - (2 * phoneW + 16);
   k.shots.forEach((shot, i) => {
-    out += anim('u', 0.2 + i * 0.15, photo(ctx, shot.file, px + i * (phoneW + 16), pad + (i ? 18 : 0), phoneW, phoneH, 16, `shot${i}`));
+    out += anim('u', 0.2 + i * 0.15, photo(ctx, shot.file, px + i * (phoneW + 16), vTop + (i ? 18 : 0), phoneW, phoneH, 16, `shot${i}`));
   });
   const visualH = phoneH + 18;
-  let y = V.stacked ? pad + visualH + 28 : pad;
-  const head = heading(ctx, pad, y, colW, k.kicker, k.title, k.lede);
-  out += head.out;
-  y += head.h + 18;
+  let y = V.stacked ? vTop + visualH + 24 : pad + head.h + 18;
   const pts = points(ctx, pad, y, colW, k.points, 0.6);
   out += pts.out;
   y += pts.h + 22;
@@ -345,7 +344,9 @@ function reflex(ctx) {
   const ladW = V.stacked ? W - 2 * pad : W - 2 * pad - colW - 48;
   const lx = V.stacked ? pad : W - pad - ladW;
   const rowH = Math.round(S.term.lh * 1.45);
-  const top = pad + 6;
+  const head = heading(ctx, pad, pad, colW, r.kicker, r.title, r.lede);
+  const vTop = V.stacked ? pad + head.h + 24 : pad;
+  const top = vTop + 6;
   // The worked example, one layer per row, each lighting up in turn; then the stamp.
   let lad = `<path d="M${lx + 8} ${top + rowH / 2}V${top + rowH * (r.layers.length - 0.5)}" stroke="${P.line}" stroke-width="2"/>`;
   r.layers.forEach(([name, value], i) => {
@@ -368,12 +369,9 @@ function reflex(ctx) {
   lad += `<g transform="translate(${r1(sx + sw / 2)} ${r1(sy + sh / 2)}) rotate(-5)">${anim('p', 1.95,
     `<rect x="${r1(-sw / 2)}" y="${r1(-sh / 2)}" width="${r1(sw)}" height="${r1(sh)}" rx="8" fill="${P.card}" stroke="${P.rd}" stroke-width="3"/>`
     + draw(ctx, st, -st.w / 2, -st.h / 2, 'rd'))}</g>`;
-  let out = lad;
-  const visualH = rowEnd - pad;
-  let y = V.stacked ? pad + visualH + 28 : pad;
-  const head = heading(ctx, pad, y, colW, r.kicker, r.title, r.lede);
-  out += head.out;
-  y += head.h + 18;
+  let out = head.out + lad;
+  const visualH = rowEnd - vTop;
+  let y = V.stacked ? vTop + visualH + 24 : pad + head.h + 18;
   const pts = points(ctx, pad, y, colW, r.points, 0.6);
   out += pts.out;
   y += pts.h;
@@ -391,7 +389,8 @@ function flood(ctx) {
   const colW = V.stacked ? W - 2 * pad : 440;  // narrower than the others, so the photo and its warning post have room
   const visW = V.stacked ? W - 2 * pad : W - 2 * pad - colW - 40;
   const vx = V.stacked ? pad : W - pad - visW;
-  const vy = pad;
+  const head = heading(ctx, pad, pad, colW, f.kicker, f.title, f.lede);
+  const vy = V.stacked ? pad + head.h + 24 : pad;
   // One warning light: a lamp, its name, its threshold. The lamps light as the code lights them: the level rises to
   // HIGH and falls back once, and LOW stays lit.
   const dot = Math.round(S.tag.size * 1.25);
@@ -404,7 +403,7 @@ function flood(ctx) {
       + `<circle class="led-${lvl}" cx="${r1(cx)}" cy="${r1(cy)}" r="${dot / 2}" fill="${LED[lvl]}"/>`
       + draw(ctx, name, cx - name.w / 2, top + dot + 6, 'tx') + draw(ctx, thr, cx - thr.w / 2, top + dot + 6 + S.tag.lh, 'di');
   };
-  let out = '';
+  let out = head.out;
   let post;
   let visualH;
   if (V.stacked) {
@@ -435,10 +434,7 @@ function flood(ctx) {
     + '@keyframes me{0%,30%{opacity:0}30.1%,46%{opacity:1}46.1%,78%{opacity:0}78.1%,88%{opacity:1}88.1%,100%{opacity:0}}'
     + '@keyframes hi{0%,46%{opacity:0}46.1%,78%{opacity:1}78.1%,100%{opacity:0}}';
   out += anim('f', 0.35, post);
-  let y = V.stacked ? pad + visualH + 28 : pad;
-  const head = heading(ctx, pad, y, colW, f.kicker, f.title, f.lede);
-  out += head.out;
-  y += head.h + 18;
+  let y = V.stacked ? vy + visualH + 24 : pad + head.h + 18;
   const pts = points(ctx, pad, y, colW, f.points, 0.6);
   out += pts.out;
   y += pts.h;
