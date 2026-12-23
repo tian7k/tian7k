@@ -343,7 +343,8 @@ function kinsync(ctx) {
   };
   box += pair('phone', lab[0], plain, 'tx');
   by += 8;
-  box += icon('arrow', bx, by, algo.h, P.ac) + draw(ctx, algo, textX, by, 'ac');
+  const ax = V.stacked ? bx : valueX;
+  box += icon('arrow', ax, by, algo.h, P.ac) + draw(ctx, algo, V.stacked ? textX : valueX + algo.h + 10, by, 'ac');
   by += algo.h + 8;
   box += pair('lock', lab[1], cipher, 'ac', { t0: 1.3, dt: 0.035 });
   ctx.bound = null;
