@@ -25,10 +25,14 @@ export const about = [
 // The terminal in the header. Wide cards set label and value side by side; narrow ones put the value under it.
 // index.html project cards: "726 security-rules tests. Used at home by 34 adults, who rated it 3.65 out of 4";
 // "the keyword found in 240 of 240 tests". smart-flood.html: "so the bridge warns people even with the network down".
+// The first line of each says what the project is (John's ask, 2026-12-24). kinsync.html: "Tasks, lists and bill
+// details have to reach every family phone in real time"; "It encrypts the family's documents and photos on the
+// phone" (the vault only: tasks and bill amounts stay readable). reflex-cipher.html: "Five classical layers stacked
+// into one cipher". The flood app has no notification: it asks the server every 2 s while open (MainActivity.kt).
 export const proof = [
-  { label: 'KinSync', short: 'KinSync', values: ['726 security-rules tests', '34 adults rated it 3.65 of 4'] },
-  { label: 'Reflex Cipher', short: 'Reflex', values: ['keyword found in 240 of 240'] },
-  { label: 'Smart Flood', short: 'Flood', values: ['warns with the network down'] },
+  { label: 'KinSync', short: 'KinSync', values: ['real-time family sync', 'on-device AES-256-GCM vault', '726 security-rules tests', '34 adults rated it 3.65 of 4'] },
+  { label: 'Reflex Cipher', short: 'Reflex', values: ['5-layer stacked cipher', 'keyword found in 240 of 240'] },
+  { label: 'Smart Flood', short: 'Flood', values: ['app tracks the river live', 'warns with the network down'] },
 ];
 
 export const kinsync = {

@@ -3,7 +3,7 @@
 <picture>
   <source media="(max-width: 480px)" srcset="img/hero-phone.svg">
   <source media="(max-width: 1119px)" srcset="img/hero-medium.svg">
-  <img src="img/hero-wide.svg" alt="John Christian Umadhay. Cybersecurity and Data Privacy. BSIT Cybersecurity student at Mapúa MCL. Graduating January 2027 · Laguna, Philippines. Proof: KinSync, 726 security-rules tests, 34 adults rated it 3.65 of 4; Reflex Cipher, keyword found in 240 of 240; Smart Flood, warns with the network down." width="100%">
+  <img src="img/hero-wide.svg" alt="John Christian Umadhay. Cybersecurity and Data Privacy. BSIT Cybersecurity student at Mapúa MCL. Graduating January 2027 · Laguna, Philippines. Proof: KinSync, real-time family sync, on-device AES-256-GCM vault, 726 security-rules tests, 34 adults rated it 3.65 of 4; Reflex Cipher, 5-layer stacked cipher, keyword found in 240 of 240; Smart Flood, app tracks the river live, warns with the network down." width="100%">
 </picture>
 
 <p align="center">

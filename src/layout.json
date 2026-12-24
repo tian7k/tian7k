@@ -2,7 +2,7 @@
  {
   "file": "hero-phone.svg",
   "W": 400,
-  "H": 739,
+  "H": 847,
   "low": 278,
   "sizes": [
    18,
@@ -14,7 +14,7 @@
  {
   "file": "hero-medium.svg",
   "W": 640,
-  "H": 814,
+  "H": 934,
   "low": 398,
   "sizes": [
    20,
@@ -26,7 +26,7 @@
  {
   "file": "hero-wide.svg",
   "W": 1000,
-  "H": 398,
+  "H": 510,
   "low": 686,
   "sizes": [
    19,

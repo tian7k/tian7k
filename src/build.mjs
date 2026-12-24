@@ -283,7 +283,7 @@ function hero(ctx) {
       lx += text.length * adv;
     }
     term += anim('k', start, line);
-    t = end === null ? start + 0.15 : end + 0.3;
+    t = end === null ? start + 0.1 : end + 0.3;  // printed lines come 0.1 s apart, so the longer proof ends within 5 s
     ly += S.term.lh;
   }
   ctx.bound = null;
