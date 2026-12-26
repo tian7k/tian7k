@@ -77,7 +77,7 @@ export const flood = {
   lede: 'A flood warning model for a bridge in Santa Rosa, Laguna. As the river rises, a sensor under the bridge turns on warning lights and a buzzer, and an Android app shows the level.',
   points: [
     { icon: 'chip', text: 'The Arduino Uno runs FreeRTOS and reads the water sensor every 0.1 s' },  // How it works
-    { icon: 'bell', text: 'So the bridge warns people even with the network down' },  // How it works
+    { icon: 'bell', text: 'The bridge warns people even with the network down' },  // How it works
     { icon: 'phone', text: 'Wemos D1 R1 (ESP8266), PHP and MySQL, Kotlin with Jetpack Compose' },  // the page's Hardware and Software lines
   ],
   // smart-flood.html: "LOW below 200, MED from 200 and HIGH from 330 (on its 0 to 1023 scale)"
@@ -87,7 +87,7 @@ export const flood = {
     file: 'flood-clip.avif', still: 'flood-still.avif', w: 360, h: 246, note: "A 3D drawing; the phone's shake is drawn in.",
     alt: "A 3D drawing of the model: the water rises, the warning light goes from green to red, and the app on a phone turns red and shakes. The shake is drawn in.",
   },
-  photo: { file: 'flood-model.webp', label: 'The real model', alt: 'A photo of the real model: a popsicle-stick bridge over a tub of water.' },
+  photo: { file: 'flood-model.webp', label: 'The real model', scale: 'Sensor, 0 to 1023', alt: 'A photo of the real model: a popsicle-stick bridge over a tub of water.' },
   keywords: 'Arduino Uno · FreeRTOS · Wemos D1 R1 (ESP8266) · PHP · MySQL · Kotlin · Jetpack Compose',
 };
 

@@ -430,7 +430,9 @@ function flood(ctx) {
   const photoW = Math.round(visW * (V.stacked ? 0.42 : 0.46));
   const photoH = Math.round(photoW * 0.7);
   const label = T(f.photo.label, S.body);
+  const scale = T(f.photo.scale, S.body);
   const kx = vx + photoW + (V.stacked ? 16 : 24);
+  if (kx + scale.w > vx + visW) ctx.overflow.push(`"${f.photo.scale}" runs ${r1(kx + scale.w - vx - visW)} past`);
   const dot = Math.round(S.tag.size * 0.9);
   const names = f.levels.map(([l]) => T(l, S.tag));
   const nameW = Math.max(...names.map((t) => t.w));
@@ -442,7 +444,7 @@ function flood(ctx) {
     return `<circle cx="${r1(kx + dot / 2)}" cy="${r1(cy)}" r="${dot / 2}" fill="${LED[l]}"/>` + draw(ctx, names[i], kx + dot + 10, cy - S.tag.lh / 2, 'tx') + draw(ctx, value, x, cy - S.body.lh / 2, 'di');
   }).join('');
   out += anim('f', 0.35, draw(ctx, note, vx, vy + clipH + 8, 'di') + photo(ctx, f.photo.file, vx, sy, photoW, photoH, 12, 'real', 'xMidYMid')
-    + draw(ctx, label, vx, sy + photoH + 6, 'di') + key);
+    + draw(ctx, label, vx, sy + photoH + 6, 'di') + draw(ctx, scale, kx, sy + photoH + 6, 'di') + key);
   const visualH = sy + photoH + 6 + label.h - vy;
   let y = V.stacked ? vy + visualH + 24 : pad + head.h + 18;
   const pts = points(ctx, pad, y, colW, f.points, 0.6);

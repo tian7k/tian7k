@@ -84,9 +84,12 @@ check('no text runs past its card or panel', layout.flatMap((c) => c.overflow.ma
 
 // 8. Motion ends within 5 s (WCAG 2.2.2), and only reveals: nothing is hidden by default.
 const DURATION = { u: 0.7, f: 0.5, k: 0.01, g: 0.6, p: 0.5, b: 1.2 };
-// How long an AVIF clip lasts: its movie header holds the time scale and the length. A looping one never ends.
+// How long an AVIF clip lasts: its movie header holds the time scale and the length of one pass, and the low bit of its edit
+// list says it repeats. A looping one never ends.
 function seconds(file) {
   const bytes = readFileSync(join(root, 'src/media', file));
+  const edits = bytes.indexOf('elst');
+  if (!bytes.includes('mvhd') || (edits > 0 && bytes[edits + 7] & 1)) return Infinity;
   const at = bytes.indexOf('mvhd') + 4;
   const wide = bytes[at] === 1;
   const scale = bytes.readUInt32BE(at + (wide ? 20 : 12));
@@ -137,7 +140,7 @@ if (site) {
     ['reflex', F.reflex.lede], ...F.reflex.points.map((p) => ['reflex', p.text.replace(/^The attack found/, 'The attack found')]),
     ['reflex', 'HELLO, keyword CAT, IV 10110010'], ...F.reflex.layers.map(([, v]) => ['reflex', v]),
     ['flood', F.flood.lede], ['flood', 'reads the water sensor every 0.1 s'], ['flood', 'The Arduino Uno runs FreeRTOS'],
-    ['flood', 'so the bridge warns people even with the network down'], ['flood', 'Wemos D1 R1 (ESP8266)'], ['flood', 'Kotlin with Jetpack Compose'],
+    ['flood', 'the bridge warns people even with the network down'], ['flood', '0 to 1023 scale'], ['flood', 'Wemos D1 R1 (ESP8266)'], ['flood', 'Kotlin with Jetpack Compose'],
     ['flood', 'LOW below 200, MED from 200 and HIGH from 330'],
     ['kinsync', F.access.intro], ...F.access.rows.map((r) => ['kinsync', r.text]), ['kinsync', F.access.footer],
     ...F.stack.flatMap(([, items]) => items.map(([n]) => ['home', n])),
