@@ -151,12 +151,20 @@ function svg(ctx, H, rawBody, label) {
     + `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="url(#dots)"/>${body}</svg>`);
 }
 function media(file) {
-  return `data:image/webp;base64,${readFileSync(join(root, 'src/media', file)).toString('base64')}`;
+  return `data:image/${file.split('.').pop()};base64,${readFileSync(join(root, 'src/media', file)).toString('base64')}`;
 }
 function photo(ctx, file, x, y, w, h, rx, id, align = 'xMidYMin') {
   ctx.defs.push(`<clipPath id="${id}"><rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}"/></clipPath>`);
   return `<image href="${media(file)}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" preserveAspectRatio="${align} slice" clip-path="url(#${id})"/>`
     + `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="${rx}" fill="none" stroke="${ctx.P.line}" stroke-width="2"/>`;
+}
+
+// A clip that plays once, and its last frame for a viewer who asked for less motion. Firefox gets that frame too: it does not
+// play a moving picture inside an SVG (measured in Firefox and Chrome), and would sit on the first frame.
+function clip(ctx, { file, still }, x, y, w, h, rx, id) {
+  const moving = photo(ctx, file, x, y, w, h, rx, id);
+  ctx.extraCss += '.still{display:none}@media (prefers-reduced-motion:reduce){.clip{display:none}.still{display:inline}}@supports (-moz-appearance:none){.clip{display:none}.still{display:inline}}';
+  return moving.replace('<image ', '<image class="clip" ') + `<image class="still" href="${media(still)}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" preserveAspectRatio="xMidYMin slice" clip-path="url(#${id})"/>`;
 }
 
 // The kicker, title and lede that open every project card. Returns the SVG and the height used.
@@ -409,61 +417,40 @@ function flood(ctx) {
   const { V, S, P } = ctx;
   const { W, pad } = V;
   const f = F.flood;
-  const colW = V.stacked ? W - 2 * pad : 440;  // narrower than the others, so the photo and its warning post have room
+  const colW = V.stacked ? W - 2 * pad : 440;  // narrower than the others, so the model has room
   const visW = V.stacked ? W - 2 * pad : W - 2 * pad - colW - 40;
   const vx = V.stacked ? pad : W - pad - visW;
   const head = heading(ctx, pad, pad, colW, f.kicker, f.title, f.lede);
   const vy = V.stacked ? pad + head.h + 24 : pad;
-  // One warning light: a lamp, its name, its threshold. The lamps light as the code lights them: the level rises to
-  // HIGH and falls back once, and LOW stays lit.
-  const dot = Math.round(S.tag.size * 1.25);
-  const unitH = dot + 6 + S.tag.lh + S.body.lh;
-  const lamp = (lvl, cx, top) => {
-    const name = T(lvl, S.tag);
-    const thr = T(f.levels.find(([l]) => l === lvl)[1], S.body);
-    const cy = top + dot / 2;
-    return `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${dot / 2}" fill="${P.card}" stroke="${P.chipLine}" stroke-width="2"/>`
-      + `<circle class="led-${lvl}" cx="${r1(cx)}" cy="${r1(cy)}" r="${dot / 2}" fill="${LED[lvl]}"/>`
-      + draw(ctx, name, cx - name.w / 2, top + dot + 6, 'tx') + draw(ctx, thr, cx - thr.w / 2, top + dot + 6 + S.tag.lh, 'di');
-  };
-  let out = head.out;
-  let post;
-  let visualH;
-  if (V.stacked) {
-    // The photo across, the three lights in a row under it.
-    // Cropped to 16:10 so the model does not fill a tall phone screen; the bridge and the water stay in the middle.
-    const photoH = Math.round(visW * 0.625);
-    out += anim('u', 0.2, photo(ctx, f.photo.file, vx, vy, visW, photoH, 14, 'model', 'xMidYMid'));
-    const sy = vy + photoH + 12;
-    const stripH = unitH + 28;
-    post = `<rect x="${vx}" y="${sy}" width="${visW}" height="${stripH}" rx="14" fill="${P.chip}" stroke="${P.chipLine}" stroke-width="2"/>`;
-    ['LOW', 'MED', 'HIGH'].forEach((lvl, i) => { post += lamp(lvl, vx + visW * (i * 2 + 1) / 6, sy + 14); });
-    visualH = photoH + 12 + stripH;
-  } else {
-    // The photo, and a warning post beside it: HIGH on top, LOW at the bottom.
-    const postW = Math.round(S.tag.size * 5.6);
-    const photoW = visW - postW - 14;
-    const photoH = Math.round(photoW * 450 / 480);
-    out += anim('u', 0.2, photo(ctx, f.photo.file, vx, vy, photoW, photoH, 14, 'model'));
-    const qx = vx + photoW + 14;
-    const slot = photoH / 3;
-    if (unitH > slot) ctx.overflow.push(`a warning light needs ${unitH}, its slot is ${r1(slot)}`);
-    post = `<rect x="${r1(qx)}" y="${vy}" width="${postW}" height="${photoH}" rx="14" fill="${P.chip}" stroke="${P.chipLine}" stroke-width="2"/>`;
-    ['HIGH', 'MED', 'LOW'].forEach((lvl, i) => { post += lamp(lvl, qx + postW / 2, vy + slot * i + (slot - unitH) / 2); });
-    visualH = photoH;
-  }
-  ctx.extraCss = '.led-LOW{animation:lo 3.4s .6s both}.led-MED{opacity:0;animation:me 3.4s .6s both}.led-HIGH{opacity:0;animation:hi 3.4s .6s both}'
-    + '@keyframes lo{0%,30%{opacity:1}30.1%,88%{opacity:0}88.1%,100%{opacity:1}}'
-    + '@keyframes me{0%,30%{opacity:0}30.1%,46%{opacity:1}46.1%,78%{opacity:0}78.1%,88%{opacity:1}88.1%,100%{opacity:0}}'
-    + '@keyframes hi{0%,46%{opacity:0}46.1%,78%{opacity:1}78.1%,100%{opacity:0}}';
-  out += anim('f', 0.35, post);
+  // The model in 3D, playing once when it is scrolled to; under it a glimpse of the real one, beside the three levels.
+  const clipH = Math.round((visW * f.clip.h) / f.clip.w);
+  let out = head.out + anim('u', 0.2, clip(ctx, f.clip, vx, vy, visW, clipH, 14, 'model'));
+  const note = T(f.clip.note, S.body, visW);
+  const sy = vy + clipH + 8 + note.h + 12;
+  const photoW = Math.round(visW * (V.stacked ? 0.42 : 0.46));
+  const photoH = Math.round(photoW * 0.7);
+  const label = T(f.photo.label, S.body);
+  const kx = vx + photoW + (V.stacked ? 16 : 24);
+  const dot = Math.round(S.tag.size * 0.9);
+  const names = f.levels.map(([l]) => T(l, S.tag));
+  const nameW = Math.max(...names.map((t) => t.w));
+  const key = f.levels.map(([l, says], i) => {
+    const cy = sy + (photoH * (i * 2 + 1)) / 6;
+    const value = T(says, S.body);
+    const x = kx + dot + 10 + nameW + 12;
+    if (x + value.w > vx + visW) ctx.overflow.push(`the key's "${says}" runs ${r1(x + value.w - vx - visW)} past`);
+    return `<circle cx="${r1(kx + dot / 2)}" cy="${r1(cy)}" r="${dot / 2}" fill="${LED[l]}"/>` + draw(ctx, names[i], kx + dot + 10, cy - S.tag.lh / 2, 'tx') + draw(ctx, value, x, cy - S.body.lh / 2, 'di');
+  }).join('');
+  out += anim('f', 0.35, draw(ctx, note, vx, vy + clipH + 8, 'di') + photo(ctx, f.photo.file, vx, sy, photoW, photoH, 12, 'real', 'xMidYMid')
+    + draw(ctx, label, vx, sy + photoH + 6, 'di') + key);
+  const visualH = sy + photoH + 6 + label.h - vy;
   let y = V.stacked ? vy + visualH + 24 : pad + head.h + 18;
   const pts = points(ctx, pad, y, colW, f.points, 0.6);
   out += pts.out;
   y += pts.h;
   const H = Math.ceil(Math.max(y, V.stacked ? 0 : pad + visualH) + pad);
-  const alt = `${f.title}: ${f.lede} ${f.points.map((p) => p.text).join('. ')}. A photo of the working model: ${f.photo.alt.replace(/^The working model: /, '')}, `
-    + `beside its warning lights: ${f.levels.map(([l, t]) => `${l} ${t}`).join(', ')}.`;
+  const alt = `${f.title}: ${f.lede} ${f.points.map((p) => p.text).join('. ')}. ${f.clip.alt} ${f.photo.alt} `
+    + `The levels: ${f.levels.map(([l, t]) => `${l} ${t}`).join(', ')}.`;
   return { H, body: out, alt };
 }
 

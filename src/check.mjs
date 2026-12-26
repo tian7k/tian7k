@@ -38,7 +38,7 @@ check('every picture is well-formed XML', files.flatMap((f) => {
 check('no picture loads anything from outside itself', files.flatMap((f) => {
   const s = svgs[f].replace('xmlns="http://www.w3.org/2000/svg"', '');
   const bad = [];
-  for (const [, ref] of s.matchAll(/href="([^"]{0,40})/g)) if (!ref.startsWith('#') && !ref.startsWith('data:image/webp;base64,')) bad.push(`${f}: href ${ref}`);
+  for (const [, ref] of s.matchAll(/href="([^"]{0,40})/g)) if (!ref.startsWith('#') && !/^data:image\/(webp|avif);base64,/.test(ref)) bad.push(`${f}: href ${ref}`);
   for (const [, ref] of s.matchAll(/url\(([^)]{0,20})/g)) if (!ref.startsWith('#')) bad.push(`${f}: url(${ref}`);
   if (/https?:|<script|<foreignObject|@import|@font-face/i.test(s)) bad.push(`${f}: a link, script, foreign object or font load`);
   return bad;
@@ -54,8 +54,9 @@ check('every glyph, clip and icon a picture uses is defined in it', files.flatMa
 check('every picture carries a light and a dark theme', files.filter((f) => !svgs[f].includes('@media (prefers-color-scheme:dark){')).map((f) => `${f}: no dark theme`));
 
 // 4. Small: a phone on a slow line loads each card on its own.
-const LIMIT = 100 * 1024;
-check(`every picture is under ${LIMIT / 1024} KB`, files.filter((f) => statSync(join(root, 'img', f)).size > LIMIT)
+// Smart Flood carries a 4.8 s clip and its last frame, so it gets more room.
+const limit = (f) => (f.startsWith('flood-') ? 170 : 100) * 1024;
+check('every picture is under 100 KB, Smart Flood under 170', files.filter((f) => statSync(join(root, 'img', f)).size > limit(f))
   .map((f) => `${f}: ${Math.round(statSync(join(root, 'img', f)).size / 1024)} KB`));
 
 // 5. Contrast, WCAG 2.2 AA: 4.5:1 for text, in both themes, on the card and on its panels.
@@ -81,12 +82,21 @@ check('text is at least 12 px wherever GitHub draws it', layout.flatMap((c) => {
 // 7. Nothing runs past its box (measured by src/build.mjs while it draws).
 check('no text runs past its card or panel', layout.flatMap((c) => c.overflow.map((o) => `${c.file}: ${o}`)));
 
-// 8. Motion ends within 5 s (WCAG 2.2.2), and only reveals: nothing is hidden by default but the unlit warning lights.
+// 8. Motion ends within 5 s (WCAG 2.2.2), and only reveals: nothing is hidden by default.
 const DURATION = { u: 0.7, f: 0.5, k: 0.01, g: 0.6, p: 0.5, b: 1.2 };
+// How long an AVIF clip lasts: its movie header holds the time scale and the length. A looping one never ends.
+function seconds(file) {
+  const bytes = readFileSync(join(root, 'src/media', file));
+  const at = bytes.indexOf('mvhd') + 4;
+  const wide = bytes[at] === 1;
+  const scale = bytes.readUInt32BE(at + (wide ? 20 : 12));
+  const length = wide ? Number(bytes.readBigUInt64BE(at + 24)) : bytes.readUInt32BE(at + 16);
+  return length / scale;
+}
 check('every animation ends within 5 s', files.flatMap((f) => {
   let end = 0;
   for (const m of svgs[f].matchAll(/class="(\w+)" style="animation-delay:([\d.]+)s"/g)) end = Math.max(end, Number(m[2]) + (DURATION[m[1]] ?? 99));
-  if (svgs[f].includes('led-LOW')) end = Math.max(end, 0.6 + 3.4);
+  if (svgs[f].includes('class="clip"')) end = Math.max(end, seconds('flood-clip.avif'));
   return end > 5 ? [`${f}: ends at ${end.toFixed(2)} s`] : [];
 }));
 check('the finished card is the still card', files.flatMap((f) => {
@@ -95,7 +105,7 @@ check('the finished card is the still card', files.flatMap((f) => {
   const bad = [];
   if (svgs[f].includes('animation') && !css.includes(calm)) bad.push(`${f}: no reduced-motion rule`);
   for (const m of css.replace(calm, '').matchAll(/([^{}]+)\{([^}]*)\}/g)) {
-    if (/opacity:0/.test(m[2]) && !/^\.led-(MED|HIGH)$/.test(m[1].trim())) bad.push(`${f}: ${m[1].trim()} starts hidden`);
+    if (/opacity:0/.test(m[2])) bad.push(`${f}: ${m[1].trim()} starts hidden`);
     if (/animation:/.test(m[2]) && !/both/.test(m[2])) bad.push(`${f}: ${m[1].trim()} does not hold its end`);
   }
   return bad;

@@ -54,7 +54,7 @@ The 726 security-rules tests cover the server's part.
 <picture>
   <source media="(max-width: 480px)" srcset="img/flood-phone.svg">
   <source media="(max-width: 1119px)" srcset="img/flood-medium.svg">
-  <img src="img/flood-wide.svg" alt="Smart Flood Monitor: A flood warning model for a bridge in Santa Rosa, Laguna. As the river rises, a sensor under the bridge turns on warning lights and a buzzer, and an Android app shows the level. The Arduino Uno runs FreeRTOS and reads the water sensor every 0.1 s. So the bridge warns people even with the network down. Wemos D1 R1 (ESP8266), PHP and MySQL, Kotlin with Jetpack Compose. A photo of the working model: a popsicle-stick bridge over a tub of water, beside its warning lights: LOW below 200, MED from 200, HIGH from 330." width="100%">
+  <img src="img/flood-wide.svg" alt="Smart Flood Monitor: A flood warning model for a bridge in Santa Rosa, Laguna. As the river rises, a sensor under the bridge turns on warning lights and a buzzer, and an Android app shows the level. The Arduino Uno runs FreeRTOS and reads the water sensor every 0.1 s. So the bridge warns people even with the network down. Wemos D1 R1 (ESP8266), PHP and MySQL, Kotlin with Jetpack Compose. A 3D drawing of the model: the water rises, the warning light goes from green to red, and the app on a phone turns red and shakes. The shake is drawn in. A photo of the real model: a popsicle-stick bridge over a tub of water. The levels: LOW below 200, MED from 200, HIGH from 330." width="100%">
 </picture>
 
 <p align="center"><sub>Arduino Uno · FreeRTOS · Wemos D1 R1 (ESP8266) · PHP · MySQL · Kotlin · Jetpack Compose</sub></p>

@@ -115,7 +115,7 @@
  {
   "file": "flood-phone.svg",
   "W": 400,
-  "H": 876,
+  "H": 988,
   "low": 278,
   "sizes": [
    18,
@@ -127,7 +127,7 @@
  {
   "file": "flood-medium.svg",
   "W": 640,
-  "H": 984,
+  "H": 1144,
   "low": 398,
   "sizes": [
    20,
@@ -139,7 +139,7 @@
  {
   "file": "flood-wide.svg",
   "W": 1000,
-  "H": 604,
+  "H": 605,
   "low": 686,
   "sizes": [
    19,

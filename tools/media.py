@@ -14,7 +14,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 for source, name, width, quality in [
     ('assets/img/kinsync-v2/home.webp', 'kinsync-home.webp', 360, 72),
     ('assets/img/kinsync-v2/vault.webp', 'kinsync-vault.webp', 360, 72),
-    ('assets/img/flood/model-720.webp', 'flood-model.webp', 480, 64),
+    ('assets/img/flood/model-720.webp', 'flood-model.webp', 360, 64),
 ]:
     image = Image.open(SITE / source).convert('RGB')
     height = round(image.height * width / image.width)

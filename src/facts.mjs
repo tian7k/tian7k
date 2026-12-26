@@ -82,7 +82,12 @@ export const flood = {
   ],
   // smart-flood.html: "LOW below 200, MED from 200 and HIGH from 330 (on its 0 to 1023 scale)"
   levels: [['LOW', 'below 200'], ['MED', 'from 200'], ['HIGH', 'from 330']],
-  photo: { file: 'flood-model.webp', alt: 'The working model: a popsicle-stick bridge over a tub of water' },
+  // Rendered from the page's own 3D model, in the portfolio: node tools/flood/render.mjs clip <this repo>/src/media
+  clip: {
+    file: 'flood-clip.avif', still: 'flood-still.avif', w: 360, h: 246, note: "A 3D drawing; the phone's shake is drawn in.",
+    alt: "A 3D drawing of the model: the water rises, the warning light goes from green to red, and the app on a phone turns red and shakes. The shake is drawn in.",
+  },
+  photo: { file: 'flood-model.webp', label: 'The real model', alt: 'A photo of the real model: a popsicle-stick bridge over a tub of water.' },
   keywords: 'Arduino Uno · FreeRTOS · Wemos D1 R1 (ESP8266) · PHP · MySQL · Kotlin · Jetpack Compose',
 };
 
